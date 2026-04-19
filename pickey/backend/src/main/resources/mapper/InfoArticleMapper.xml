@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.pickey.mapper.InfoArticleMapper">
+
+    <resultMap id="infoArticleResultMap" type="com.example.pickey.model.InfoArticle">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="subtitle" column="subtitle"/>
+        <result property="bannerColor" column="banner_color"/>
+        <result property="switchType" column="switch_type"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="infoArticleResultMap">
+        SELECT * FROM info_articles ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" resultMap="infoArticleResultMap">
+        SELECT * FROM info_articles WHERE id = #{id}
+    </select>
+
+    <insert id="save" parameterType="com.example.pickey.model.InfoArticle">
+        INSERT INTO info_articles (title, subtitle, banner_color, switch_type, content)
+        VALUES (#{title}, #{subtitle}, #{bannerColor}, #{switchType}, #{content})
+    </insert>
+
+</mapper>

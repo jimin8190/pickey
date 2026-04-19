@@ -1,0 +1,25 @@
+# Node
+pickey/frontend/node_modules/
+pickey/frontend/build/
+
+# Gradle
+pickey/backend/.gradle/
+pickey/backend/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Spring Boot
+pickey/backend/src/main/resources/application-local.properties
+
+# Claude Code 로컬 설정
+.claude/
+
+# Logs
+*.log

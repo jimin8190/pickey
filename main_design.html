@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PICKEY - 원하는 키보드를 찾아보세요!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 30px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Hero / Search Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px 50px 15px 25px;
+            border-radius: 30px;
+            border: 2px solid #333;
+            font-size: 16px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+        }
+
+        .hashtags {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Banner Slider Section */
+        .banner-section {
+            display: flex;
+            gap: 20px;
+            padding: 20px 50px;
+            overflow-x: hidden;
+            justify-content: center;
+        }
+
+        .banner-card {
+            min-width: 350px;
+            height: 250px;
+            border-radius: 20px;
+            padding: 30px;
+            color: #fff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .card-1 { background-color: #d1ff82; color: #333; }
+        .card-2 { background-color: #5c59f2; }
+        .card-3 { background-color: #ffcc5c; color: #333; }
+        .card-4 { background-color: #a8e6cf; color: #333; }
+
+        .banner-card h3 { font-size: 22px; margin-bottom: 10px; }
+        .banner-card p { font-size: 14px; opacity: 0.9; }
+
+        /* Hot Keyword Section */
+        .hot-keywords {
+            padding: 60px 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hot-keywords h2 { font-size: 32px; margin-bottom: 10px; }
+        .hot-keywords p { color: #666; margin-bottom: 30px; }
+
+        .keyword-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            background: #f9f9f9;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background-color: #ffb3b3;
+            border-color: #ffb3b3;
+            color: white;
+        }
+
+        /* Product Grid (Multi-tap) */
+        .product-section {
+            padding: 40px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .product-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .product-header h2 { margin-right: 20px; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            background: #eee;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .product-info h4 { font-size: 13px; margin-bottom: 8px; font-weight: normal; }
+        .product-info .price { font-weight: bold; font-size: 16px; }
+
+        /* Footer */
+        footer {
+            background-color: #004d40;
+            color: #fff;
+            padding: 50px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-left nav { margin-bottom: 20px; }
+        .footer-left nav a { color: #fff; margin-left: 0; margin-right: 20px; font-weight: bold; }
+        .footer-right { text-align: right; }
+        .footer-right h2 { font-size: 24px; margin-bottom: 10px; }
+
+        .top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PICKEY</div>
+        <nav>
+            <a href="#">How to Pick</a>
+            <a href="#">Keyboard</a>
+            <a href="#">Key Cap</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-logo">⌨️</span>
+            <h1>원하는 키보드를 찾아보세요!</h1>
+            <div class="search-container">
+                <input type="text" placeholder="">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="hashtags">
+                #기계식 키보드 #청축 #핫스왑키보드 <span style="margin-left:20px; color:#999; cursor:pointer;">상세검색으로 이동</span>
+            </div>
+        </section>
+
+        <section class="banner-section">
+            <div class="banner-card card-1">
+                <p>심리테스트</p>
+                <h3>나만의 채소 키우기</h3>
+            </div>
+            <div class="banner-card card-2">
+                <h3>키보드 스위치<br>어디까지 알고 있니?</h3>
+                <p>(예: 리니어, 택타일, 클릭, 무접점 등)</p>
+            </div>
+            <div class="banner-card card-3">
+                <h3>나에게 맞는<br>키압 추천</h3>
+                <p>(리니어, 택타일, 클릭 등 상세 가이드)</p>
+            </div>
+        </section>
+
+        <section class="hot-keywords">
+            <h2>Hot Keyword</h2>
+            <p>지금 가장 인기 있는 건 뭘까?</p>
+            <div class="keyword-tabs">
+                <div class="tab active">기계식 키보드</div>
+                <div class="tab">캐릭터 키캡</div>
+                <div class="tab">리니어 스위치</div>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <div class="product-header">
+                <h2>멀티탭</h2>
+                <div class="hashtags" style="margin-top:0">
+                    #전체보기 #절전형멀티탭 #양극차단형멀티탭 #T형멀티탭
+                </div>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">제품 이미지</div>
+                    <div class="product-info">
+                        <h4>개별스위치멀티탭</h4>
+                        <p class="price">9,360원 ~</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">제품 이미지</div>
+                    <div class="product-info">
+                        <h4>T형멀티탭</h4>
+                        <p class="price">1,900원 ~</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">제품 이미지</div>
+                    <div class="product-info">
+                        <h4>양극차단형멀티탭</h4>
+                        <p class="price">7,000원 ~</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">제품 이미지</div>
+                    <div class="product-info">
+                        <h4>개별스위치멀티탭</h4>
+                        <p class="price">10,610원 ~</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">제품 이미지</div>
+                    <div class="product-info">
+                        <h4>양극차단형멀티탭</h4>
+                        <p class="price">7,720원 ~</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <nav>
+                <a href="#">회사소개</a>
+                <a href="#">네이버스토어</a>
+                <a href="#">회원혜택</a>
+                <a href="#">영문몰(Eng)</a>
+            </nav>
+            <p>
+                대표이사: 이강 | 서울특별시 강남구 영동대로 ... | 사업자등록번호: 124-86-00538<br>
+                통신판매업: 2019-서울강남-05398 | 물류: 18608 경기도 화성시 ...<br>
+                Copyright 2022 © 한국전자기 All rights reserved.
+            </p>
+        </div>
+        <div class="footer-right">
+            <p>고객센터</p>
+            <h2>1899-5707</h2>
+            <p>평일 08:30~17:30 (점심 12:30~13:30)</p>
+            <p>주말, 공휴일 휴무</p>
+        </div>
+    </footer>
+
+    <a href="#" class="top-btn">▲</a>
+
+</body>
+</html>

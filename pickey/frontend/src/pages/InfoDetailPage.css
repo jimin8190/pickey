@@ -1,0 +1,77 @@
+.detail-hero {
+  padding: 60px 24px 48px;
+}
+
+.detail-hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.detail-back {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.detail-back:hover {
+  color: #fff;
+}
+
+.detail-hero-title {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.detail-hero-sub {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  margin: 0;
+}
+
+.detail-body {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.detail-content {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+
+.detail-content p {
+  margin: 0 0 8px;
+}
+
+.detail-related h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.detail-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.detail-related-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.detail-loading {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}

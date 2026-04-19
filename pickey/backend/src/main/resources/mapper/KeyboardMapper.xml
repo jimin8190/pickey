@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.pickey.mapper.KeyboardMapper">
+
+    <resultMap id="keyboardResultMap" type="com.example.pickey.model.Keyboard">
+        <id property="id" column="id"/>
+        <result property="naverId" column="naver_id"/>
+        <result property="name" column="name"/>
+        <result property="price" column="price"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="productUrl" column="product_url"/>
+        <result property="switchType" column="switch_type"/>
+        <result property="noiseLevel" column="noise_level"/>
+        <result property="formFactor" column="form_factor"/>
+        <result property="connectionType" column="connection_type"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="keyboardResultMap">
+        SELECT * FROM keyboards
+        WHERE switch_type IS NOT NULL
+        ORDER BY created_at DESC
+        LIMIT #{size} OFFSET #{page} * #{size}
+    </select>
+
+    <select id="searchKeyboards" parameterType="com.example.pickey.model.KeyboardSearchParams" resultMap="keyboardResultMap">
+        SELECT * FROM keyboards
+        <where>
+            AND switch_type IS NOT NULL
+            <if test="query != null">AND name ILIKE '%' || #{query} || '%'</if>
+            <if test="switchType != null">AND switch_type = #{switchType}</if>
+            <if test="noiseLevel != null">AND noise_level = #{noiseLevel}</if>
+            <if test="priceMin != null">AND price &gt;= #{priceMin}</if>
+            <if test="priceMax != null">AND price &lt;= #{priceMax}</if>
+            <if test="formFactor != null">AND form_factor = #{formFactor}</if>
+            <if test="connectionType != null">AND connection_type = #{connectionType}</if>
+        </where>
+        ORDER BY created_at DESC
+        LIMIT #{size} OFFSET #{page} * #{size}
+    </select>
+
+    <select id="findById" resultMap="keyboardResultMap">
+        SELECT * FROM keyboards WHERE id = #{id}
+    </select>
+
+    <insert id="upsert" parameterType="com.example.pickey.model.Keyboard">
+        INSERT INTO keyboards (naver_id, name, price, image_url, product_url, switch_type, noise_level, form_factor, connection_type, updated_at)
+        VALUES (#{naverId}, #{name}, #{price}, #{imageUrl}, #{productUrl}, #{switchType}, #{noiseLevel}, #{formFactor}, #{connectionType}, NOW())
+        ON CONFLICT (naver_id) DO UPDATE SET
+            name            = EXCLUDED.name,
+            price           = EXCLUDED.price,
+            image_url       = EXCLUDED.image_url,
+            product_url     = EXCLUDED.product_url,
+            switch_type     = EXCLUDED.switch_type,
+            noise_level     = EXCLUDED.noise_level,
+            form_factor     = EXCLUDED.form_factor,
+            connection_type = EXCLUDED.connection_type,
+            updated_at      = NOW()
+    </insert>
+
+</mapper>

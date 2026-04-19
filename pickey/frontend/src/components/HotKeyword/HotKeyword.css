@@ -1,0 +1,44 @@
+.hot-keywords {
+  padding: 60px 50px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hot-keywords h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hot-keywords p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.keyword-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tab.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tab:hover:not(.active) {
+  border-color: var(--text);
+}

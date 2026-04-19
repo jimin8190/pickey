@@ -1,0 +1,35 @@
+.footer {
+  background-color: var(--footer-bg);
+  color: #fff;
+  padding: 50px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 60px;
+}
+
+.footer-left nav {
+  margin-bottom: 20px;
+}
+
+.footer-left nav a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  margin-right: 20px;
+  font-weight: 500;
+}
+
+.footer-left nav a:hover {
+  color: #fff;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-right h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin-bottom: 10px;
+}

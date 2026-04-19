@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.pickey.mapper.UserMapper">
+
+    <resultMap id="userResultMap" type="com.example.pickey.model.User">
+        <id property="id" column="id"/>
+        <result property="googleId" column="google_id"/>
+        <result property="email" column="email"/>
+        <result property="name" column="name"/>
+        <result property="picture" column="picture"/>
+        <result property="role" column="role"/>
+        <result property="sessionToken" column="session_token"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findBySessionToken" resultMap="userResultMap">
+        SELECT * FROM users WHERE session_token = #{sessionToken}
+    </select>
+
+    <select id="findByGoogleId" resultMap="userResultMap">
+        SELECT * FROM users WHERE google_id = #{googleId}
+    </select>
+
+    <insert id="save" parameterType="com.example.pickey.model.User">
+        INSERT INTO users (google_id, email, name, picture, role, session_token)
+        VALUES (#{googleId}, #{email}, #{name}, #{picture}, 'CUSTOMER', #{sessionToken})
+    </insert>
+
+    <update id="updateSessionToken" parameterType="com.example.pickey.model.User">
+        UPDATE users SET session_token = #{sessionToken} WHERE google_id = #{googleId}
+    </update>
+
+</mapper>

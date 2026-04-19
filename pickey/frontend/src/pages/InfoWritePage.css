@@ -1,0 +1,97 @@
+.write-page {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.write-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.write-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.write-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.write-form input,
+.write-form select,
+.write-form textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.write-form input:focus,
+.write-form select:focus,
+.write-form textarea:focus {
+  outline: none;
+  border-color: #2b7eb3;
+}
+
+.write-color-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.write-color-row input[type="color"] {
+  width: 48px;
+  height: 36px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.write-color-row span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.write-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.write-cancel {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.write-submit {
+  background: #2b7eb3;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.write-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
