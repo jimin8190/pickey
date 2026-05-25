@@ -7,6 +7,7 @@
     <resultMap id="userResultMap" type="com.example.pickey.model.User">
         <id property="id" column="id"/>
         <result property="googleId" column="google_id"/>
+        <result property="naverId" column="naver_id"/>
         <result property="email" column="email"/>
         <result property="name" column="name"/>
         <result property="picture" column="picture"/>
@@ -15,21 +16,41 @@
         <result property="createdAt" column="created_at"/>
     </resultMap>
 
+    <!-- 세션토큰으로 유저 조회 (관리자 인증에 사용) -->
     <select id="findBySessionToken" resultMap="userResultMap">
         SELECT * FROM users WHERE session_token = #{sessionToken}
     </select>
 
+    <!-- 구글 ID로 유저 조회 -->
     <select id="findByGoogleId" resultMap="userResultMap">
         SELECT * FROM users WHERE google_id = #{googleId}
     </select>
 
+    <!-- 네이버 ID로 유저 조회 -->
+    <select id="findByNaverId" resultMap="userResultMap">
+        SELECT * FROM users WHERE naver_id = #{naverId}
+    </select>
+
+    <!-- 구글 유저 신규 저장 -->
     <insert id="save" parameterType="com.example.pickey.model.User">
         INSERT INTO users (google_id, email, name, picture, role, session_token)
         VALUES (#{googleId}, #{email}, #{name}, #{picture}, 'CUSTOMER', #{sessionToken})
     </insert>
 
+    <!-- 네이버 유저 신규 저장 -->
+    <insert id="saveNaverUser" parameterType="com.example.pickey.model.User">
+        INSERT INTO users (naver_id, email, name, picture, role, session_token)
+        VALUES (#{naverId}, #{email}, #{name}, #{picture}, 'CUSTOMER', #{sessionToken})
+    </insert>
+
+    <!-- 구글 유저 세션토큰 갱신 (재로그인 시) -->
     <update id="updateSessionToken" parameterType="com.example.pickey.model.User">
         UPDATE users SET session_token = #{sessionToken} WHERE google_id = #{googleId}
+    </update>
+
+    <!-- 네이버 유저 세션토큰 갱신 (재로그인 시) -->
+    <update id="updateSessionTokenByNaverId" parameterType="com.example.pickey.model.User">
+        UPDATE users SET session_token = #{sessionToken} WHERE naver_id = #{naverId}
     </update>
 
 </mapper>
